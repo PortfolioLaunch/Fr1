@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Karim Benali | Portfolio de candidature médicale</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f3f8fe;
+      --surface: rgba(255,255,255,0.98);
+      --surface-2: #eef4fb;
+      --line: #d7e4f2;
+      --text: #10273e;
+      --muted: #61768d;
+      --primary: #155f9d;
+      --primary-2: #6db2ea;
+      --accent: #0f766e;
+      --shadow: 0 24px 60px rgba(18, 47, 78, 0.10);
+      --radius: 28px;
+      --container: 1180px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(109,178,234,0.20), transparent 26%),
+        radial-gradient(circle at left center, rgba(21,95,157,0.08), transparent 24%),
+        linear-gradient(180deg, #fbfdff 0%, #f2f7fc 100%);
+      line-height: 1.72;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(var(--container), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 10px 24px rgba(16,39,62,0.03);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .hero {
+      padding: 96px 0 58px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: rgba(21,95,157,0.10);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      margin-bottom: 22px;
+      border: 1px solid rgba(21,95,157,0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 6vw, 5.4rem);
+      line-height: 0.92;
+      letter-spacing: -0.06em;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      color: var(--primary);
+      font-size: clamp(1.08rem, 2vw, 1.42rem);
+      margin-bottom: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 60ch;
+      font-size: 1.03rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 30px 0 24px;
+    }
+
+    .btn {
+      min-height: 54px;
+      padding: 0 24px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      border: 1px solid transparent;
+      transition: 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: white;
+      box-shadow: 0 18px 40px rgba(21,95,157,0.20);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.98);
+      color: var(--primary);
+      border-color: var(--line);
+      box-shadow: 0 8px 20px rgba(16,39,62,0.04);
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card, .meta-card, .media-card, .contact-card, .info-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .meta-card {
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(238,244,251,0.82));
+    }
+
+    .meta-card strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .meta-card span {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .portrait-wrap {
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(234,242,251,0.92));
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      box-shadow: 0 28px 68px rgba(18,47,78,0.14);
+      padding: 18px;
+    }
+
+    .portrait-media {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 28px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #eef4fb, #dfeaf6);
+      display: grid;
+      place-items: center;
+    }
+
+    .portrait-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .section {
+      padding: 42px 0 78px;
+    }
+
+    .alt {
+      background: linear-gradient(180deg, rgba(238,244,251,0.72), rgba(248,251,253,0.32));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-head.center {
+      text-align: center;
+    }
+
+    .mini {
+      display: inline-block;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .section-head h3 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      margin-top: 10px;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card, .media-card, .contact-card, .info-card {
+      padding: 22px;
+    }
+
+    .card h4, .info-card h4 {
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .card p, .card li, .info-card p {
+      color: var(--muted);
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .check-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.75em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary-2);
+    }
+
+    .media-box {
+      min-height: 320px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+    }
+
+    .media-box img, .media-box iframe, .media-box video, .media-box embed {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+    }
+
+    .media-fallback {
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 20px;
+      background: linear-gradient(180deg, #f8fbff, #eef3f7);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr;
+      gap: 20px;
+    }
+
+    .gallery-grid .media-box:first-child {
+      min-height: 420px;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: #eef3f8;
+      border: 1px solid var(--line);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .lang-row {
+      display: grid;
+      gap: 12px;
+    }
+
+    .lang {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lang:last-child { border-bottom: none; }
+    .lang span { color: var(--muted); font-weight: 700; }
+
+    .contact-panel {
+      background: linear-gradient(135deg, var(--primary), #234f82);
+      color: white;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .contact-panel h4 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-panel p {
+      opacity: 0.92;
+      margin-bottom: 18px;
+    }
+
+    .contact-card strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .contact-card span {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .footer {
+      padding: 22px 0 36px;
+      border-top: 1px solid var(--line);
+      margin-top: 8px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    
+    .section-head h2{
+      letter-spacing: -0.04em;
+      margin-bottom: 10px;
+    }
+    .section-head p{
+      color: var(--muted);
+      max-width: 62ch;
+    }
+    .brand-badge{
+      box-shadow: 0 16px 34px rgba(21,95,157,0.20);
+      border-radius: 16px;
+    }
+    .nav {
+      min-height: 82px;
+    }
+    .nav-links {
+      gap: 20px;
+      font-size: 0.96rem;
+    }
+    .card, .media-card, .contact-card, .info-card{
+      overflow: hidden;
+    }
+    .info-card, .contact-card, .media-card{
+      padding: 28px;
+    }
+    .gallery-grid img{
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 1px solid rgba(215,228,242,0.95);
+      box-shadow: 0 18px 42px rgba(18,47,78,0.12);
+    }
+    .gallery-grid > *:first-child img{
+      min-height: 300px;
+    }
+    .timeline-item, .experience-item, .edu-item{
+      position: relative;
+    }
+    .label, .eyebrow, .section-kicker{
+      letter-spacing: 0.10em;
+    }
+    .modal-shell{
+      width: 84%;
+      height: 84%;
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    }
+    .modal-close{
+      position:absolute;
+      top:14px;
+      right:14px;
+      padding:10px 14px;
+      border:none;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      color:white;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:800;
+    }
+
+
+    
+    .media-box img{
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+    .video-fallback{
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      min-height: 360px;
+      background: linear-gradient(180deg, #eef4fb, #dde9f5);
+      border: 1px solid rgba(215,228,242,0.95);
+    }
+    .video-fallback img{
+      min-height: 360px;
+      filter: brightness(0.72);
+    }
+    .video-overlay{
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: white;
+      background: linear-gradient(180deg, rgba(16,39,62,0.10), rgba(16,39,62,0.40));
+    }
+    .video-overlay strong{
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .video-overlay span{
+      max-width: 42ch;
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+    .play-badge{
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.26);
+      backdrop-filter: blur(8px);
+    }
+
+
+    
+    .pdf-download{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px 20px;
+      min-height:200px;
+      text-align:center;
+    }
+    .pdf-download a{
+      font-size:1rem;
+      padding:14px 26px;
+      border-radius:16px;
+    }
+
+
+    
+    .real-video-box{
+      background:#0f1720;
+      border-radius:24px;
+      overflow:hidden;
+      min-height:320px;
+    }
+    .real-video-box video{
+      width:100%;
+      display:block;
+      max-height:620px;
+      background:#0f1720;
+      border-radius:24px;
+    }
+    .doc-preview{
+      position:relative;
+      min-height:360px;
+      border-radius:24px;
+      overflow:hidden;
+      background:linear-gradient(180deg,#f6f9fc,#edf3f9);
+      border:1px solid rgba(215,228,242,0.95);
+    }
+    .doc-sheet{
+      position:absolute;
+      inset:20px;
+      border-radius:18px;
+      background:white;
+      box-shadow:0 12px 34px rgba(16,39,62,0.08);
+      padding:20px;
+    }
+    .blur-sheet{
+      filter:blur(3px);
+      transform:scale(1.02);
+    }
+    .doc-line{
+      height:12px;
+      border-radius:999px;
+      background:#dde8f3;
+      margin-bottom:12px;
+    }
+    .doc-line.xl{width:72%; height:16px;}
+    .doc-line.lg{width:100%;}
+    .doc-line.md{width:84%;}
+    .doc-line.sm{width:56%;}
+    .doc-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      margin-top:18px;
+    }
+    .doc-col{
+      background:#f8fbff;
+      border:1px solid #e2ebf4;
+      border-radius:14px;
+      padding:14px;
+    }
+    .doc-overlay{
+      position:absolute;
+      inset:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:28px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.30), rgba(255,255,255,0.82));
+    }
+    .overlay-badge{
+      display:inline-flex;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(21,95,157,0.10);
+      color:var(--primary);
+      font-weight:800;
+      font-size:0.82rem;
+      margin-bottom:14px;
+      border:1px solid rgba(21,95,157,0.10);
+    }
+    .doc-overlay p{
+      max-width:40ch;
+      color:var(--muted);
+      margin-bottom:16px;
+    }
+    .compact-actions{
+      margin:0;
+      justify-content:center;
+    }
+    .compact-actions .btn{
+      min-height:48px;
+      padding:0 18px;
+    }
+
+
+    @media (max-width: 980px) {
+      .hero-grid, .grid-2, .grid-3, .gallery-grid, .meta-row {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+<header class="header">
+<div class="container nav">
+<a class="brand" href="#start">
+<span class="brand-badge">KB</span>
+<span>Karim Benali</span>
+</a>
+<nav class="nav-links">
+<a href="#profil">Profil</a>
+<a href="#erfahrung">Expérience</a>
+<a href="#video">Vidéo</a>
+<a href="#bilder">Images</a>
+<a href="#cv">CV</a>
+<a href="#anschreiben">Lettre de motivation</a>
+<a href="#kontakt">Contact</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero" id="start">
+<div class="container hero-grid">
+<div>
+<div class="eyebrow">Portfolio de candidature pour l’Allemagne</div>
+<h1>Karim Benali</h1>
+<h2>Assistant de santé candidat à des emplois en Allemagne</h2>
+<p>
+            Ce portfolio présente Karim Benali comme un candidat sérieux dans le secteur de la santé en Allemagne. Sa structure met en avant la clarté, la confiance et une image professionnelle de grande qualité.
+          </p>
+<div class="actions">
+<a class="btn btn-primary" href="#cv">Voir le CV</a>
+<a class="btn btn-secondary" href="#kontakt">Contact</a>
+</div>
+<div class="meta-row">
+<div class="meta-card"><strong>Localisation</strong><span>Rabat, Maroc</span></div>
+<div class="meta-card"><strong>Langues</strong><span>Arabe, allemand, anglais, espagnol</span></div>
+<div class="meta-card"><strong>Domaine</strong><span>Santé, premiers secours, soins aux patients</span></div>
+</div>
+</div>
+<div class="portrait-wrap">
+<div class="portrait-media">
+<img alt="Portrait de Karim Benali" src="Nurse model.png"/>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="profil">
+<div class="container">
+<div class="section-head">
+<span class="mini">Profil</span>
+<h3>Résumé professionnel</h3>
+</div>
+<div class="grid-2">
+<div class="card">
+<h4>À propos de Karim</h4>
+<p>
+              Karim Benali est un assistant de santé motivé, doté d’une formation médicale de base et d’un objectif professionnel clair : évoluer dans un environnement de santé structuré et professionnel en Allemagne.
+            </p>
+<p style="margin-top:12px;">
+              Ce portfolio rassemble ses documents essentiels, son orientation professionnelle et sa présentation personnelle dans un format moderne et crédible.
+            </p>
+</div>
+<div class="card">
+<h4>Points forts</h4>
+<ul class="check-list">
+<li>Soutien fiable aux équipes médicales</li>
+<li>Interaction calme et respectueuse avec les patients</li>
+<li>Volonté d’améliorer ses compétences linguistiques et professionnelles</li>
+<li>Présentation claire et professionnelle</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="section alt" id="erfahrung">
+<div class="container">
+<div class="section-head">
+<span class="mini">Expérience</span>
+<h3>Expérience et objectifs professionnels</h3>
+</div>
+<div class="grid-2">
+<div class="card">
+<h4>Stage clinique</h4>
+<p><strong>Clinique à Rabat</strong></p>
+<ul class="check-list">
+<li>Soutien aux infirmiers et au personnel médical</li>
+<li>Prise en charge et accompagnement des patients</li>
+<li>Préparation du matériel médical</li>
+<li>Assistance lors des premiers secours et des procédures cliniques</li>
+</ul>
+</div>
+<div class="card">
+<h4>Objectif professionnel</h4>
+<p><strong>Secteur de la santé en Allemagne</strong></p>
+<ul class="check-list">
+<li>Construire une carrière durable dans le domaine de la santé</li>
+<li>Améliorer ses compétences en langue allemande</li>
+<li>S’intégrer dans un environnement hospitalier professionnel</li>
+<li>Offrir des soins respectueux et empathiques aux patients</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="video">
+<div class="container">
+<div class="section-head center">
+<span class="mini">Vidéo</span>
+<h3>Vidéo de présentation</h3>
+<p class="lead">Une courte vidéo personnelle qui met en valeur la motivation, la présence et le style de communication.</p>
+</div>
+<div class="media-card">
+<div class="media-box real-video-box">
+<video controls="" poster="Nurse model.png" preload="metadata">
+<source src="Project video.mp4" type="video/mp4"/>
+              Votre navigateur ne prend pas en charge ce format vidéo.
+            </video>
+</div>
+</div>
+</div>
+</section>
+<section class="section alt" id="bilder">
+<div class="container">
+<div class="section-head center">
+<span class="mini">Images</span>
+<h3>Présentation visuelle</h3>
+</div>
+<div class="gallery-grid">
+<div class="media-card">
+<div class="media-box">
+<img alt="Portrait de Karim Benali" src="Nurse model.png"/>
+</div>
+</div>
+<div class="media-card">
+<div class="media-box">
+<img alt="Image supplémentaire de Karim Benali" src="Nurse model.png"/>
+</div>
+</div>
+<div class="media-card">
+<div class="media-box">
+<img alt="Image de profil de Karim Benali" src="Nurse model.png"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="cv">
+<div class="container">
+<div class="section-head">
+<span class="mini">CV</span>
+<h3>CV</h3>
+</div>
+<div class="grid-2">
+<div class="card">
+<h4>Aperçu</h4>
+<ul class="check-list">
+<li>Karim Benali – Rabat, Maroc</li>
+<li>Assistant médical certifié</li>
+<li>Licence en gestion des soins de santé</li>
+<li>Profil multilingue orienté vers l’Allemagne</li>
+</ul>
+<div class="actions" style="margin:18px 0 0;">
+<a class="btn btn-primary" href="KARIM.pdf" target="_blank">Ouvrir le CV</a>
+<a class="btn btn-secondary" download="" href="KARIM.pdf">Télécharger le PDF</a>
+</div>
+</div>
+<div class="media-card">
+<div class="doc-preview">
+<div class="doc-sheet blur-sheet">
+<div class="doc-line xl"></div>
+<div class="doc-line md"></div>
+<div class="doc-grid">
+<div class="doc-col">
+<div class="doc-line sm"></div>
+<div class="doc-line sm"></div>
+<div class="doc-line sm"></div>
+<div class="doc-line lg"></div>
+<div class="doc-line md"></div>
+</div>
+<div class="doc-col">
+<div class="doc-line sm"></div>
+<div class="doc-line lg"></div>
+<div class="doc-line md"></div>
+<div class="doc-line sm"></div>
+<div class="doc-line md"></div>
+</div>
+</div>
+</div>
+<div class="doc-overlay">
+<div class="overlay-badge">Aperçu de la page 1</div>
+<p>Pour des raisons de confidentialité et de qualité, seul un aperçu stylisé est affiché.</p>
+<div class="actions compact-actions">
+<a class="btn btn-primary" href="KARIM.pdf" target="_blank">Ouvrir la version complète</a>
+<a class="btn btn-secondary" download="" href="KARIM.pdf">Télécharger</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section alt" id="anschreiben">
+<div class="container">
+<div class="section-head">
+<span class="mini">Lettre de motivation</span>
+<h3>Lettre de motivation</h3>
+</div>
+<div class="grid-2">
+<div class="card">
+<h4>Résumé</h4>
+<p>
+              La lettre de motivation présente Karim comme un assistant de santé et met en avant sa motivation, son sens des responsabilités et sa volonté de s’intégrer dans le système de santé allemand.
+            </p>
+<p style="margin-top:12px;">
+              Elle met principalement l’accent sur les soins aux patients, le travail en équipe, la volonté d’apprendre et le professionnalisme.
+            </p>
+<div class="actions" style="margin:18px 0 0;">
+<a class="btn btn-primary" href="karim_cover_letter_germany.pdf" target="_blank">Ouvrir la lettre de motivation</a>
+<a class="btn btn-secondary" download="" href="karim_cover_letter_germany.pdf">Télécharger le PDF</a>
+</div>
+</div>
+<div class="media-card">
+<div class="doc-preview letter-preview">
+<div class="doc-sheet blur-sheet">
+<div class="doc-line xl"></div>
+<div class="doc-line md"></div>
+<div class="doc-line sm"></div>
+<div class="doc-line lg"></div>
+<div class="doc-line lg"></div>
+<div class="doc-line lg"></div>
+<div class="doc-line md"></div>
+</div>
+<div class="doc-overlay">
+<div class="overlay-badge">Aperçu de la page 1</div>
+<p>La lettre de motivation complète peut être ouverte ou téléchargée séparément en un seul clic.</p>
+<div class="actions compact-actions">
+<a class="btn btn-primary" href="karim_cover_letter_germany.pdf" target="_blank">Ouvrir la version complète</a>
+<a class="btn btn-secondary" download="" href="karim_cover_letter_germany.pdf">Télécharger</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="ausbildung">
+<div class="container">
+<div class="section-head">
+<span class="mini">Formation</span>
+<h3>Parcours académique</h3>
+</div>
+<div class="grid-2">
+<div class="card">
+<h4>Formation médicale</h4>
+<ul class="check-list">
+<li>Assistant médical certifié</li>
+<li>Académie médicale de Rabat</li>
+<li>Bases de l’assistance médicale</li>
+<li>Préparation pratique aux métiers de la santé</li>
+</ul>
+</div>
+<div class="card">
+<h4>Études universitaires</h4>
+<ul class="check-list">
+<li>2020 – 2023</li>
+<li>Licence en gestion des soins de santé</li>
+<li>Université de Casablanca</li>
+<li>Base académique pour une carrière dans le domaine de la santé</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="section alt" id="kompetenzen">
+<div class="container">
+<div class="section-head">
+<span class="mini">Compétences</span>
+<h3>Compétences &amp; Langues</h3>
+</div>
+<div class="grid-2">
+<div class="card">
+<h4>Compétences professionnelles</h4>
+<div class="skill-pills">
+<span class="pill">Soins aux patients</span>
+<span class="pill">Premiers secours</span>
+<span class="pill">Assistance médicale</span>
+<span class="pill">Travail en équipe</span>
+<span class="pill">Professionnalisme</span>
+</div>
+</div>
+<div class="card">
+<h4>Langues</h4>
+<div class="lang-row">
+<div class="lang"><strong>Arabe</strong><span>Bilingue</span></div>
+<div class="lang"><strong>Allemand</strong><span>En cours</span></div>
+<div class="lang"><strong>Anglais</strong><span>Niveau de base</span></div>
+<div class="lang"><strong>Espagnol</strong><span>Niveau de base</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section" id="kontakt">
+<div class="container grid-2">
+<div class="contact-panel">
+<h4>Contact</h4>
+<p>This portfolio serves as a professional digital application profile for Karim Benali in the Allemand healthcare sector.</p>
+<a class="btn btn-secondary" href="mailto:karim.benali@email.com">Envoyer un email</a>
+</div>
+<div style="display:grid;gap:16px;">
+<div class="contact-card"><strong>E-mail</strong><span>karim.benali@email.com</span></div>
+<div class="contact-card"><strong>Téléphone</strong><span>+212 655 189 230</span></div>
+<div class="contact-card"><strong>Localisation</strong><span>Rabat, Maroc</span></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container footer-row">
+<span>© 2026 Karim Benali • Portfolio de candidature médicale</span>
+<span>High-quality presentation for job applications in Allemandy</span>
+</div>
+</footer>
+<script>
+</script>
+</body>
+</html>
